@@ -22,7 +22,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 from openpyxl import load_workbook
 
 XLSM = Path(r"C:\Workspace\Private\온실가스\GHGCalc_V0m_lja.xlsm")
-OUT = Path(r"C:\Workspace\active\carbontrace\docs\refs\xlsm_flow_audit.txt")
+OUT = Path(r"C:\Workspace\projects\carbontrace\docs\refs\xlsm_flow_audit.txt")
 
 if not XLSM.exists():
     print(f"[!] xlsm 파일을 찾지 못했음: {XLSM}")

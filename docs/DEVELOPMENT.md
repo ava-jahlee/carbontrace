@@ -318,7 +318,7 @@ maturity 분포 · warning · 사용 문서 자동 집계. 신규 배출원도 �
 `src/data/factors/*.gen.ts` 파일은 손으로 편집 금지. 편집하면 다음 빌드 때 덮어써짐.
 
 값을 바꾸려면:
-- xlsm 자체를 수정 (본부장님 소유가 아니라면)
+- xlsm 자체를 수정 (원본 관리 주체 확인 후)
 - 또는 `src/data/factors/corrections.ts` 에 프로파일 오버라이드 추가
 - 또는 `src/data/verified/*.json` 에 verified 매핑 추가 후 재빌드
 
@@ -332,9 +332,7 @@ python scripts/build_scope2_data.py
 
 ## 커밋 · PR 규칙
 
-`c:\Workspace\AGENTS.md` 상위 규칙 준수:
-- 사적 의견·인물평·감정 표현 금지
-- 사실과 결정만
+- 사실과 결정만 적는다
 - 커밋 메시지는 `git commit -F <file>` 로 (PowerShell heredoc 미지원)
 
 배출계수·GWP 값 변경 커밋은 반드시 다음을 포함:

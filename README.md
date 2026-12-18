@@ -303,7 +303,7 @@ v0.1 은 대부분 `asserted` 상태로 시작한다.
 ## 만든 사람
 
 이정아 · EAN Technology 기술연구소  
-askwhy 님이 만든 [co2scope](https://co2scope.askwhy.works) (본부 배포판) 와는 별도 프로젝트.
+co2scope 는 별도 배포판이며 이 프로젝트와는 별개다.
 
 ## 라이선스
 

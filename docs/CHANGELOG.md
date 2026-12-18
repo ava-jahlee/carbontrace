@@ -6,7 +6,7 @@ carbontrace 는 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 형식�
 
 ## v0.9 · 2026-09-04 · 시설 등록 · 배출 인벤토리 · Tier 강제
 
-**정아 님의 두 핵심 지적을 함께 해결한 릴리스.** 첫째 · 원 xlsm 은 계산 전에 시설 정보 (유형·연간 GHG 규모 → K-ETS 별표 5 등급 → 최소 Tier) 를 먼저 요구하는데 웹에는 이 진입점이 없었다. 둘째 · "단순 결과 계산이 의미있는게 아냐. 그걸 다 합산한 값이 중요한거잖아. 지금은 검색하고 다른거 검색하려면 원래 검색했던게 다 날아가잖아." 이 두 가지를 시설 (Facility) 계층 + 인벤토리 (Inventory) 계층으로 함께 해결.
+**두 가지 핵심 문제를 함께 해결한 릴리스.** 첫째 · 원 xlsm 은 계산 전에 시설 정보 (유형·연간 GHG 규모 → K-ETS 별표 5 등급 → 최소 Tier) 를 먼저 요구하는데 웹에는 이 진입점이 없었다. 둘째 · 단건 계산 결과보다 합산값이 중요한데, 다른 항목을 검색하면 이전 결과가 사라졌다. 이 두 가지를 시설 (Facility) 계층 + 인벤토리 (Inventory) 계층으로 함께 해결.
 
 **엑셀 실측 근거** · `scripts/extract_facility_schema.py` 로 `Main` 시트의 셀 값·수식·xlsm 내부 `dataValidation` XML 을 직접 파싱해 · 시설 진입 스키마·등급 기준·최소 Tier 매핑을 실측 확인. 근거 리포트 = `docs/refs/facility_schema.txt`. 원 xlsm 은 처음부터 1A4 (건물 부문) 전용 · 사용자 선택은 사실상 3 개 (현장명 · 용도 · 연간 GHG).
 
@@ -103,9 +103,9 @@ carbontrace 는 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 형식�
 
 ## v0.8.1 · 2026-09-04 · 카드 정의화 · Docs 랜딩 삭제 · 이슈 별도 장치
 
-**정아 님 피드백 반영.** v0.8 랜딩이 여전히 문제였다. 카드가 계산법 서술 (검색기 뉘앙스) 이었고 · 랜딩 Docs 섹션은 상단 nav 와 중복이면서 사용자 앞에 정신없이 나열됐고 · 이슈/제안이 Docs 안에 끼어 있었다.
+**랜딩 재정비.** v0.8 랜딩이 여전히 문제였다. 카드가 계산법 서술 (검색기 뉘앙스) 이었고 · 랜딩 Docs 섹션은 상단 nav 와 중복이면서 사용자 앞에 정신없이 나열됐고 · 이슈/제안이 Docs 안에 끼어 있었다.
 
-**엑셀 재파악 결과** · 원 xlsm 은 시트 3 개 (`Main` · `_Law&GL22` · `_Supplier`) 이고 · 사용자 대면은 `Main` 시트 1 개뿐이며 · **활동원 1 건씩만** 계산한다 (연료 1 · 전기 1 · 열 1). 정아 님이 원한 "인벤토리 합산" 흐름은 원 xlsm 에도 없었다. 이건 웹으로 옮기며 개선할 자연스러운 여지 · **다음 릴리스 v0.9 에서 다룬다** (시설 등록 · 활동원 다수 등록 · Scope 별 소계 · 사업장 총합).
+**엑셀 재파악 결과** · 원 xlsm 은 시트 3 개 (`Main` · `_Law&GL22` · `_Supplier`) 이고 · 사용자 대면은 `Main` 시트 1 개뿐이며 · **활동원 1 건씩만** 계산한다 (연료 1 · 전기 1 · 열 1). "인벤토리 합산" 흐름은 원 xlsm 에도 없었다. 이건 웹으로 옮기며 개선할 자연스러운 여지 · **다음 릴리스 v0.9 에서 다룬다** (시설 등록 · 활동원 다수 등록 · Scope 별 소계 · 사업장 총합).
 
 ### Changed
 
@@ -334,7 +334,7 @@ carbontrace 는 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 형식�
 
 ---
 
-## v0.4 · 2026-09-04 · UI 시각 시스템 정착 + 정아 피드백 반영
+## v0.4 · 2026-09-04 · UI 시각 시스템 정착
 
 **목업 B (Mara + Daniel Blue) 기반으로 전체 UI 를 워크스페이스 `DESIGN.md` · `REFERENCES.md` 취향에 맞춰 정착.**
 [042e025](https://github.com/ava-jahlee/carbontrace/commit/042e025)
@@ -354,7 +354,7 @@ carbontrace 는 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 형식�
 - **팔레트** → warmer ivory (`#f5f2ec`) + terracotta accent (`#b8532a`) · maturity 색상 재조정
 - **폰트** → IBM Plex Sans / IBM Plex Sans KR / IBM Plex Mono 3 종 (Geist 제거)
 - **뱃지** → 대괄호 (`[verified]` 등) → 도트 + 소문자 (`● verified`) · Cell / AuditSummary / roadmap 통일
-- **결과 요약** → `dl` 명시 라벨화 (AI 티 나는 나열 제거)
+- **결과 요약** → `dl` 명시 라벨화 (나열식 요약 정리)
   - 냉매: 냉매 / 연간 / 기준
   - Scope 1: 연료 / 사용량 / 조건 (열량·배출 tier + GWP)
   - Scope 2: 공급원 / 사용량
